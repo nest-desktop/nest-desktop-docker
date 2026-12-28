@@ -1,15 +1,13 @@
 #!/bin/bash
 
 jq -n \
-  --arg nest_simulator_path "${NEST_SIMULATOR_PATH}" \
-  --arg nest_simulator_port "${NEST_SIMULATOR_PORT}" \
-  --arg nest_simulator_url "${NEST_SIMULATOR_URL}" \
+  --arg currentWorkspace "${CURRENT_WORKSPACE}" \
   '{
-    nestSimulator: {
-      path: $nest_simulator_path,
-      port: $nest_simulator_port,
-      url: $nest_simulator_url
-    }
-  }' > /usr/share/nginx/html/config/app.json
+    currentWorkspace: $currentWorkspace
+  }' > /usr/share/nginx/html/assets/app.json
+
+bash /usr/local/bin/workspaces/nest.sh
+bash /usr/local/bin/workspaces/norse.sh
+bash /usr/local/bin/workspaces/pynn.sh
 
 exec "$@"
